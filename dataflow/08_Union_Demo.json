@@ -28,10 +28,6 @@
 			],
 			"sinks": [
 				{
-					"dataset": {
-						"referenceName": "DS_SQLDB",
-						"type": "DatasetReference"
-					},
 					"name": "sinkUnionData"
 				}
 			],
@@ -71,14 +67,9 @@
 				"sourceSet0, sourceSet1, sourceSet3 union(byName: true)~> unionDAta",
 				"unionDAta sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
-				"     deletable:false,",
-				"     insertable:true,",
-				"     updateable:false,",
-				"     upsertable:false,",
-				"     format: 'table',",
 				"     skipDuplicateMapInputs: true,",
 				"     skipDuplicateMapOutputs: true,",
-				"     errorHandlingOption: 'stopOnFirstError') ~> sinkUnionData"
+				"     format: 'table') ~> sinkUnionData"
 			]
 		}
 	}

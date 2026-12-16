@@ -15,7 +15,7 @@
 			"sinks": [
 				{
 					"dataset": {
-						"referenceName": "DS_SQLDB",
+						"referenceName": "DS_ASD_BERRYDB",
 						"type": "DatasetReference"
 					},
 					"name": "sinkIndiaData"

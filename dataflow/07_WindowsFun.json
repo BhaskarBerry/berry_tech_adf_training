@@ -14,10 +14,6 @@
 			],
 			"sinks": [
 				{
-					"dataset": {
-						"referenceName": "DS_SQLDB",
-						"type": "DatasetReference"
-					},
 					"name": "sinkLoadWindowsData"
 				}
 			],
@@ -49,14 +45,9 @@
 				"     CummulativeSales = sum(TotalSales)) ~> windowRunningTotal",
 				"windowRunningTotal sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
-				"     deletable:false,",
-				"     insertable:true,",
-				"     updateable:false,",
-				"     upsertable:false,",
-				"     format: 'table',",
 				"     skipDuplicateMapInputs: true,",
 				"     skipDuplicateMapOutputs: true,",
-				"     errorHandlingOption: 'stopOnFirstError') ~> sinkLoadWindowsData"
+				"     format: 'table') ~> sinkLoadWindowsData"
 			]
 		}
 	}

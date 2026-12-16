@@ -14,10 +14,6 @@
 			],
 			"sinks": [
 				{
-					"dataset": {
-						"referenceName": "DS_SQLDB",
-						"type": "DatasetReference"
-					},
 					"name": "sinkLOad"
 				}
 			],
@@ -46,14 +42,9 @@
 				"     stepValue: 1L) ~> surrogateKey",
 				"surrogateKey sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
-				"     deletable:false,",
-				"     insertable:true,",
-				"     updateable:false,",
-				"     upsertable:false,",
-				"     format: 'table',",
 				"     skipDuplicateMapInputs: true,",
 				"     skipDuplicateMapOutputs: true,",
-				"     errorHandlingOption: 'stopOnFirstError') ~> sinkLOad"
+				"     format: 'table') ~> sinkLOad"
 			]
 		}
 	}

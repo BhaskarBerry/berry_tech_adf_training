@@ -14,10 +14,6 @@
 			],
 			"sinks": [
 				{
-					"dataset": {
-						"referenceName": "DS_SQLDB",
-						"type": "DatasetReference"
-					},
 					"name": "LoadSalesOrder"
 				}
 			],
@@ -40,14 +36,9 @@
 				"     partitionBy('hash', 1)) ~> rankSales",
 				"rankSales sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
-				"     deletable:false,",
-				"     insertable:true,",
-				"     updateable:false,",
-				"     upsertable:false,",
-				"     format: 'table',",
 				"     skipDuplicateMapInputs: true,",
 				"     skipDuplicateMapOutputs: true,",
-				"     errorHandlingOption: 'stopOnFirstError') ~> LoadSalesOrder"
+				"     format: 'table') ~> LoadSalesOrder"
 			]
 		}
 	}

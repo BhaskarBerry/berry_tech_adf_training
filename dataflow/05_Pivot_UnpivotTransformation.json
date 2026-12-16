@@ -21,17 +21,9 @@
 			],
 			"sinks": [
 				{
-					"dataset": {
-						"referenceName": "DS_SQLDB",
-						"type": "DatasetReference"
-					},
 					"name": "TblPivot"
 				},
 				{
-					"dataset": {
-						"referenceName": "DS_SQLDB",
-						"type": "DatasetReference"
-					},
 					"name": "tblUNpivotData"
 				}
 			],
@@ -86,24 +78,14 @@
 				"     ignoreNullPivots: false) ~> unpivot1",
 				"pivotTrans sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
-				"     deletable:false,",
-				"     insertable:true,",
-				"     updateable:false,",
-				"     upsertable:false,",
-				"     format: 'table',",
 				"     skipDuplicateMapInputs: true,",
 				"     skipDuplicateMapOutputs: true,",
-				"     errorHandlingOption: 'stopOnFirstError') ~> TblPivot",
+				"     format: 'table') ~> TblPivot",
 				"unpivot1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
-				"     deletable:false,",
-				"     insertable:true,",
-				"     updateable:false,",
-				"     upsertable:false,",
-				"     format: 'table',",
 				"     skipDuplicateMapInputs: true,",
 				"     skipDuplicateMapOutputs: true,",
-				"     errorHandlingOption: 'stopOnFirstError') ~> tblUNpivotData"
+				"     format: 'table') ~> tblUNpivotData"
 			]
 		}
 	}

@@ -57,6 +57,9 @@
 				]
 			}
 		],
+		"folder": {
+			"name": "Data Flow Pipeline"
+		},
 		"annotations": [],
 		"lastPublishTime": "2026-12-08T18:36:52Z"
 	},

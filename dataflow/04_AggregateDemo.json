@@ -14,10 +14,6 @@
 			],
 			"sinks": [
 				{
-					"dataset": {
-						"referenceName": "DS_SQLDB",
-						"type": "DatasetReference"
-					},
 					"name": "sinkAggregateData"
 				}
 			],
@@ -46,14 +42,9 @@
 				"     SalesAmount = round(sum(SalesAmount), 00)) ~> aggregateDemo",
 				"aggregateDemo sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
-				"     deletable:false,",
-				"     insertable:true,",
-				"     updateable:false,",
-				"     upsertable:false,",
-				"     format: 'table',",
 				"     skipDuplicateMapInputs: true,",
 				"     skipDuplicateMapOutputs: true,",
-				"     errorHandlingOption: 'stopOnFirstError') ~> sinkAggregateData"
+				"     format: 'table') ~> sinkAggregateData"
 			]
 		}
 	}
