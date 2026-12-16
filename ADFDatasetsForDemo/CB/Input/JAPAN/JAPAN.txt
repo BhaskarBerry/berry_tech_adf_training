@@ -1,0 +1,11 @@
+Prefecture,Prefecture_JP,Region,Capital,Population_Millions,Area_km2,ISO_Code
+Tokyo,“Œ‹“s,Kanto,Shinjuku,14.09,2194,JP-13
+Kanagawa,_“ŞìŒ§,Kanto,Yokohama,9.23,2416,JP-14
+Osaka,‘åã•{,Kansai,Osaka,8.78,1905,JP-27
+Aichi,ˆ¤’mŒ§,Chubu,Nagoya,7.48,5173,JP-23
+Saitama,é‹ÊŒ§,Kanto,Saitama,7.33,3798,JP-11
+Chiba,ç—tŒ§,Kanto,Chiba,6.27,5157,JP-12
+Hyogo,•ºŒÉŒ§,Kansai,Kobe,5.37,8401,JP-28
+Hokkaido,–kŠC“¹,Hokkaido,Sapporo,5.11,83424,JP-01
+Fukuoka,•Ÿ‰ªŒ§,Kyushu,Fukuoka,5.10,4987,JP-40
+Shizuoka,Ã‰ªŒ§,Chubu,Shizuoka,3.55,7777,JP-22
