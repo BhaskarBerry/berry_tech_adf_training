@@ -2,7 +2,11 @@
 	"name": "DS_JSON",
 	"properties": {
 		"linkedServiceName": {
+<<<<<<< HEAD
 			"referenceName": "LS_CSV",
+=======
+			"referenceName": "LS_ADLS",
+>>>>>>> origin/feature_Test
 			"type": "LinkedServiceReference"
 		},
 		"annotations": [],
@@ -10,6 +14,7 @@
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobFSLocation",
+<<<<<<< HEAD
 				"fileName": "Orders.json",
 				"folderPath": "Data",
 				"fileSystem": "devcontainer"
@@ -32,6 +37,13 @@
 				}
 			}
 		}
+=======
+				"folderPath": "output",
+				"fileSystem": "berrycontainer"
+			}
+		},
+		"schema": {}
+>>>>>>> origin/feature_Test
 	},
 	"type": "Microsoft.DataFactory/factories/datasets"
 }

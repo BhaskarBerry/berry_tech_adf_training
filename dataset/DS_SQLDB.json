@@ -2,16 +2,12 @@
 	"name": "DS_SQLDB",
 	"properties": {
 		"linkedServiceName": {
-			"referenceName": "LS_DB",
+			"referenceName": "LS_AzureSQL",
 			"type": "LinkedServiceReference"
 		},
 		"annotations": [],
 		"type": "AzureSqlTable",
-		"schema": [],
-		"typeProperties": {
-			"schema": "dbo",
-			"table": "tbl_YearlySales"
-		}
+		"schema": []
 	},
 	"type": "Microsoft.DataFactory/factories/datasets"
 }

@@ -2,6 +2,7 @@
 	"name": "DS_EMP_JSON",
 	"properties": {
 		"linkedServiceName": {
+<<<<<<< HEAD
 			"referenceName": "LS_CSV",
 			"type": "LinkedServiceReference"
 		},
@@ -42,6 +43,31 @@
 					}
 				}
 			}
+=======
+			"referenceName": "LS_AzureSQL",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "EmployeeId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "EmployeeName",
+				"type": "varchar"
+			},
+			{
+				"name": "Contact",
+				"type": "varchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "Employee"
+>>>>>>> origin/feature_Test
 		}
 	},
 	"type": "Microsoft.DataFactory/factories/datasets"
