@@ -1,0 +1,17 @@
+{
+	"name": "DS_France_DB",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_DB_India",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "tbl_France"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

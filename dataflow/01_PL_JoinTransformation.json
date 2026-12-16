@@ -1,0 +1,99 @@
+{
+	"name": "01_PL_JoinTransformation",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "DS_Sales",
+						"type": "DatasetReference"
+					},
+					"name": "sourceSales"
+				},
+				{
+					"dataset": {
+						"referenceName": "DS_PRODUCTS",
+						"type": "DatasetReference"
+					},
+					"name": "sourceProducts"
+				},
+				{
+					"dataset": {
+						"referenceName": "DS_CUST",
+						"type": "DatasetReference"
+					},
+					"name": "sourceCustomer"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "DS_Join",
+						"type": "DatasetReference"
+					},
+					"name": "sinkLookupData"
+				}
+			],
+			"transformations": [
+				{
+					"name": "joinProduct"
+				},
+				{
+					"name": "joinCustomer"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          ProductKey as integer,",
+				"          CustomerKey as integer,",
+				"          SalesAmount as float",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> sourceSales",
+				"source(output(",
+				"          ProductKey as integer,",
+				"          EnglishProductName as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> sourceProducts",
+				"source(output(",
+				"          CustomerKey as integer,",
+				"          FullName as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> sourceCustomer",
+				"sourceSales, sourceProducts join(sourceSales@ProductKey == sourceProducts@ProductKey,",
+				"     joinType:'left',",
+				"     matchType:'exact',",
+				"     ignoreSpaces: false,",
+				"     broadcast: 'auto')~> joinProduct",
+				"joinProduct, sourceCustomer join(sourceSales@CustomerKey == sourceCustomer@CustomerKey,",
+				"     joinType:'inner',",
+				"     matchType:'exact',",
+				"     ignoreSpaces: false,",
+				"     broadcast: 'auto')~> joinCustomer",
+				"joinCustomer sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     mapColumn(",
+				"          ProductKey = sourceSales@ProductKey,",
+				"          CustomerKey = sourceSales@CustomerKey,",
+				"          SalesAmount,",
+				"          ProductName = EnglishProductName,",
+				"          CustomerName = FullName",
+				"     )) ~> sinkLookupData"
+			]
+		}
+	}
+}

@@ -1,0 +1,97 @@
+{
+	"name": "01_PL_LookupTrnaformation",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "DS_Sales",
+						"type": "DatasetReference"
+					},
+					"name": "sourceSales"
+				},
+				{
+					"dataset": {
+						"referenceName": "DS_PRODUCTS",
+						"type": "DatasetReference"
+					},
+					"name": "sourceProducts"
+				},
+				{
+					"dataset": {
+						"referenceName": "DS_CUST",
+						"type": "DatasetReference"
+					},
+					"name": "sourceCustomer"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "DS_LOOKUP",
+						"type": "DatasetReference"
+					},
+					"name": "sinkLookupData"
+				}
+			],
+			"transformations": [
+				{
+					"name": "lookupProducts"
+				},
+				{
+					"name": "lookupCustomer"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          ProductKey as integer,",
+				"          CustomerKey as integer,",
+				"          SalesAmount as float",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> sourceSales",
+				"source(output(",
+				"          ProductKey as integer,",
+				"          EnglishProductName as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> sourceProducts",
+				"source(output(",
+				"          CustomerKey as integer,",
+				"          FullName as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> sourceCustomer",
+				"sourceSales, sourceProducts lookup(sourceSales@ProductKey == sourceProducts@ProductKey,",
+				"     multiple: false,",
+				"     pickup: 'any',",
+				"     broadcast: 'auto')~> lookupProducts",
+				"lookupProducts, sourceCustomer lookup(sourceSales@CustomerKey == sourceCustomer@CustomerKey,",
+				"     multiple: false,",
+				"     pickup: 'any',",
+				"     broadcast: 'auto')~> lookupCustomer",
+				"lookupCustomer sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     mapColumn(",
+				"          ProductKey = sourceSales@ProductKey,",
+				"          CustomerKey = sourceSales@CustomerKey,",
+				"          SalesAmount,",
+				"          ProductName = EnglishProductName,",
+				"          CustomerName = FullName",
+				"     )) ~> sinkLookupData"
+			]
+		}
+	}
+}

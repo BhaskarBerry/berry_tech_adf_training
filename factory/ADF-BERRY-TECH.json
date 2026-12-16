@@ -1,0 +1,16 @@
+{
+	"name": "ADF-BERRY-TECH",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "f90e0875-dfb2-4930-825e-aef1b2b6f006",
+		"tenantId": "66e25549-e300-478c-8554-32cf70e24854"
+	}
+}

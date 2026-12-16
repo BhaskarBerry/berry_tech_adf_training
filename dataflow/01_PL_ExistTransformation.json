@@ -1,0 +1,93 @@
+{
+	"name": "01_PL_ExistTransformation",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "DS_Sales",
+						"type": "DatasetReference"
+					},
+					"name": "sourceSales"
+				},
+				{
+					"dataset": {
+						"referenceName": "DS_PRODUCTS",
+						"type": "DatasetReference"
+					},
+					"name": "sourceProducts"
+				},
+				{
+					"dataset": {
+						"referenceName": "DS_CUST",
+						"type": "DatasetReference"
+					},
+					"name": "sourceCustomer"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "DS_EXIST",
+						"type": "DatasetReference"
+					},
+					"name": "sinkLookupData"
+				}
+			],
+			"transformations": [
+				{
+					"name": "existsProducts"
+				},
+				{
+					"name": "exists1"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          ProductKey as integer,",
+				"          CustomerKey as integer,",
+				"          SalesAmount as float",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> sourceSales",
+				"source(output(",
+				"          ProductKey as integer,",
+				"          EnglishProductName as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> sourceProducts",
+				"source(output(",
+				"          CustomerKey as integer,",
+				"          FullName as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> sourceCustomer",
+				"sourceSales, sourceProducts exists(sourceSales@ProductKey == sourceProducts@ProductKey,",
+				"     negate:false,",
+				"     broadcast: 'auto')~> existsProducts",
+				"existsProducts, sourceCustomer exists(sourceSales@CustomerKey == sourceCustomer@CustomerKey,",
+				"     negate:false,",
+				"     broadcast: 'auto')~> exists1",
+				"exists1 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     mapColumn(",
+				"          ProductKey,",
+				"          CustomerKey,",
+				"          SalesAmount",
+				"     )) ~> sinkLookupData"
+			]
+		}
+	}
+}

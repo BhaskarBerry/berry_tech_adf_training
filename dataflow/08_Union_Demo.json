@@ -1,0 +1,85 @@
+{
+	"name": "08_Union_Demo",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "DS_Set",
+						"type": "DatasetReference"
+					},
+					"name": "sourceSet0"
+				},
+				{
+					"dataset": {
+						"referenceName": "DS_Set1",
+						"type": "DatasetReference"
+					},
+					"name": "sourceSet1"
+				},
+				{
+					"dataset": {
+						"referenceName": "DS_Set3",
+						"type": "DatasetReference"
+					},
+					"name": "sourceSet3"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "DS_SQLDB",
+						"type": "DatasetReference"
+					},
+					"name": "sinkUnionData"
+				}
+			],
+			"transformations": [
+				{
+					"name": "unionDAta"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          EMPID as short,",
+				"          EMPNAME as string,",
+				"          SALARY as float,",
+				"          Month as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> sourceSet0",
+				"source(output(",
+				"          EMPID as short,",
+				"          EMPNAME as string,",
+				"          SALARY as float,",
+				"          Month as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> sourceSet1",
+				"source(output(",
+				"          SALARY as float,",
+				"          Month as string,",
+				"          EMPNAME as string,",
+				"          EMPID as short",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> sourceSet3",
+				"sourceSet0, sourceSet1, sourceSet3 union(byName: true)~> unionDAta",
+				"unionDAta sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError') ~> sinkUnionData"
+			]
+		}
+	}
+}

@@ -1,0 +1,11 @@
+{
+	"name": "KV_LS_DB",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"annotations": [],
+		"type": "AzureKeyVault",
+		"typeProperties": {
+			"baseUrl": "https://KV-BERRY-TECH.vault.azure.net/"
+		}
+	}
+}

@@ -1,0 +1,17 @@
+{
+	"name": "LSLocalFile",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"annotations": [],
+		"type": "FileServer",
+		"typeProperties": {
+			"host": "C:\\",
+			"userId": "DESKTOP-U2HEBMT\\berry",
+			"encryptedCredential": "eyJDcmVkZW50aWFsSWQiOiIzNzBlY2Q5Zi04OGJiLTQ5OGUtOWIxOS1lZTQ1OTBjNGFjODgiLCJWZXJzaW9uIjoiMi4wIiwiQ2xhc3NUeXBlIjoiTWljcm9zb2Z0LkRhdGFQcm94eS5Db3JlLkludGVyU2VydmljZURhdGFDb250cmFjdC5DcmVkZW50aWFsU1UwNkNZMTQifQ=="
+		},
+		"connectVia": {
+			"referenceName": "SelfHostedIR",
+			"type": "IntegrationRuntimeReference"
+		}
+	}
+}

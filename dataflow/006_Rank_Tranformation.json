@@ -1,0 +1,54 @@
+{
+	"name": "006_Rank_Tranformation",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "DS_RankDS",
+						"type": "DatasetReference"
+					},
+					"name": "RankData"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "DS_SQLDB",
+						"type": "DatasetReference"
+					},
+					"name": "LoadSalesOrder"
+				}
+			],
+			"transformations": [
+				{
+					"name": "rankSales"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          ProductName as string,",
+				"          SalesAmount as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> RankData",
+				"RankData rank(desc(SalesAmount, true),",
+				"     output(SalesRank as long),",
+				"     dense: true,",
+				"     partitionBy('hash', 1)) ~> rankSales",
+				"rankSales sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError') ~> LoadSalesOrder"
+			]
+		}
+	}
+}

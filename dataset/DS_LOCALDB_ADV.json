@@ -1,0 +1,28 @@
+{
+	"name": "DS_LOCALDB_ADV",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_ADV_LOCAL_DB",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"P_TableName": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": {
+				"value": "@split(dataset().P_TableName,'.' )[0]",
+				"type": "Expression"
+			},
+			"table": {
+				"value": "@split(dataset().P_TableName,'.' )[1]",
+				"type": "Expression"
+			}
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

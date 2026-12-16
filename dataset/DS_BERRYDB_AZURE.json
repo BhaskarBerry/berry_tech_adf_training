@@ -1,0 +1,31 @@
+{
+	"name": "DS_BERRYDB_AZURE",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_DB",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"Param_SchemaName_T": {
+				"type": "string"
+			},
+			"Param_TableName_T": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": {
+				"value": "@dataset().Param_SchemaName_T",
+				"type": "Expression"
+			},
+			"table": {
+				"value": "@dataset().Param_TableName_T",
+				"type": "Expression"
+			}
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

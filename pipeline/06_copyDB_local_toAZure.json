@@ -1,0 +1,147 @@
+{
+	"name": "06_copyDB_local_toAZure",
+	"properties": {
+		"activities": [
+			{
+				"name": "Lookup All the tebale SourceDB",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlServerSource",
+						"sqlReaderQuery": "select table_schema as SchemaName,Table_name as TableName\nfrom INFORMATION_SCHEMA.TABLES\nWhere table_type ='Base Table'\norder by TABLE_SCHEMA, TABLE_NAME;",
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "DS_DW_ADVENTURE_DB",
+						"type": "DatasetReference",
+						"parameters": {
+							"Param_SchemaName": {
+								"value": "@variables('V_SchemaName')",
+								"type": "Expression"
+							},
+							"Param_TableName": {
+								"value": "@variables('V_TableName')",
+								"type": "Expression"
+							}
+						}
+					},
+					"firstRowOnly": false
+				}
+			},
+			{
+				"name": "Loop through all the tables",
+				"type": "ForEach",
+				"dependsOn": [
+					{
+						"activity": "Lookup All the tebale SourceDB",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@activity('Lookup All the tebale SourceDB').output.value",
+						"type": "Expression"
+					},
+					"batchCount": 4,
+					"activities": [
+						{
+							"name": "Copy data from local DB to Azure DB",
+							"type": "Copy",
+							"dependsOn": [],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "SqlServerSource",
+									"queryTimeout": "02:00:00",
+									"partitionOption": "None"
+								},
+								"sink": {
+									"type": "AzureSqlSink",
+									"writeBehavior": "insert",
+									"sqlWriterUseTableLock": false,
+									"tableOption": "autoCreate",
+									"disableMetricsCollection": false
+								},
+								"enableStaging": false,
+								"translator": {
+									"type": "TabularTranslator",
+									"typeConversion": true,
+									"typeConversionSettings": {
+										"allowDataTruncation": true,
+										"treatBooleanAsNumber": false
+									}
+								}
+							},
+							"inputs": [
+								{
+									"referenceName": "DS_DW_ADVENTURE_DB",
+									"type": "DatasetReference",
+									"parameters": {
+										"Param_SchemaName": {
+											"value": "@item().SchemaName",
+											"type": "Expression"
+										},
+										"Param_TableName": {
+											"value": "@item().TableName",
+											"type": "Expression"
+										}
+									}
+								}
+							],
+							"outputs": [
+								{
+									"referenceName": "DS_BERRYDB_AZURE",
+									"type": "DatasetReference",
+									"parameters": {
+										"Param_SchemaName_T": {
+											"value": "@item().SchemaName\r\n",
+											"type": "Expression"
+										},
+										"Param_TableName_T": {
+											"value": "@item().TableName",
+											"type": "Expression"
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			}
+		],
+		"variables": {
+			"V_SchemaName": {
+				"type": "String"
+			},
+			"V_TableName": {
+				"type": "String"
+			}
+		},
+		"folder": {
+			"name": "Scenarios"
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-12-08T13:50:37Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

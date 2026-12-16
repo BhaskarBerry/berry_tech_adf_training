@@ -1,0 +1,17 @@
+{
+	"name": "DS_SQLSB_Q",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_DB",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "OrdersQ"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

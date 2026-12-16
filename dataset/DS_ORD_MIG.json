@@ -1,0 +1,17 @@
+{
+	"name": "DS_ORD_MIG",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_DB",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "tbl_orders_migration"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

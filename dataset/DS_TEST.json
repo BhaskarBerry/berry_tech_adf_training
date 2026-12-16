@@ -1,0 +1,17 @@
+{
+	"name": "DS_TEST",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_AZURE_KV",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "OrdersTest"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

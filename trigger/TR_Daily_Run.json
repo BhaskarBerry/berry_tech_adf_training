@@ -1,0 +1,17 @@
+{
+	"name": "TR_Daily_Run",
+	"properties": {
+		"annotations": [],
+		"runtimeState": "Stopped",
+		"pipelines": [],
+		"type": "ScheduleTrigger",
+		"typeProperties": {
+			"recurrence": {
+				"frequency": "Minute",
+				"interval": 1,
+				"startTime": "2026-12-09T09:12:00",
+				"timeZone": "Sri Lanka Standard Time"
+			}
+		}
+	}
+}

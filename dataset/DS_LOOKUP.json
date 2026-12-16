@@ -1,0 +1,17 @@
+{
+	"name": "DS_LOOKUP",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_DB",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "tbl_lookup"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

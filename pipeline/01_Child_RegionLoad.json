@@ -1,0 +1,252 @@
+{
+	"name": "01_Child_RegionLoad",
+	"properties": {
+		"activities": [
+			{
+				"name": "Get Regions",
+				"type": "GetMetadata",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"dataset": {
+						"referenceName": "DS_Regions",
+						"type": "DatasetReference",
+						"parameters": {
+							"ParamCountryChild": {
+								"value": "@pipeline().parameters.ParamCountry_Child",
+								"type": "Expression"
+							}
+						}
+					},
+					"fieldList": [
+						"childItems"
+					],
+					"storeSettings": {
+						"type": "AzureBlobFSReadSettings",
+						"recursive": true,
+						"enablePartitionDiscovery": false
+					},
+					"formatSettings": {
+						"type": "DelimitedTextReadSettings"
+					}
+				}
+			},
+			{
+				"name": "Loop in Regions",
+				"type": "ForEach",
+				"dependsOn": [
+					{
+						"activity": "Get Regions",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@activity('Get Regions').output.childItems",
+						"type": "Expression"
+					},
+					"isSequential": true,
+					"activities": [
+						{
+							"name": "Set Region",
+							"type": "SetVariable",
+							"dependsOn": [],
+							"policy": {
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"variableName": "V_Region_Child",
+								"value": {
+									"value": "@item().name",
+									"type": "Expression"
+								}
+							}
+						},
+						{
+							"name": "Copy data to DB",
+							"type": "Copy",
+							"dependsOn": [
+								{
+									"activity": "Set Region",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "DelimitedTextSource",
+									"additionalColumns": [
+										{
+											"name": "Country",
+											"value": {
+												"value": "@pipeline().parameters.ParamCountry_Child",
+												"type": "Expression"
+											}
+										},
+										{
+											"name": "Region",
+											"value": {
+												"value": "@variables('V_Region_Child')",
+												"type": "Expression"
+											}
+										}
+									],
+									"storeSettings": {
+										"type": "AzureBlobFSReadSettings",
+										"recursive": true,
+										"wildcardFolderPath": {
+											"value": "@concat('Output/',pipeline().parameters.ParamCountry_Child,'/',variables('V_Region_Child'))",
+											"type": "Expression"
+										},
+										"wildcardFileName": "*",
+										"enablePartitionDiscovery": false
+									},
+									"formatSettings": {
+										"type": "DelimitedTextReadSettings"
+									}
+								},
+								"sink": {
+									"type": "AzureSqlSink",
+									"writeBehavior": "insert",
+									"sqlWriterUseTableLock": false
+								},
+								"enableStaging": false,
+								"translator": {
+									"type": "TabularTranslator",
+									"mappings": [
+										{
+											"source": {
+												"name": "Year",
+												"type": "String",
+												"physicalType": "String"
+											},
+											"sink": {
+												"name": "Year",
+												"type": "Int32",
+												"physicalType": "int"
+											}
+										},
+										{
+											"source": {
+												"name": "Month",
+												"type": "String",
+												"physicalType": "String"
+											},
+											"sink": {
+												"name": "Month",
+												"type": "Byte",
+												"physicalType": "tinyint"
+											}
+										},
+										{
+											"source": {
+												"name": "InvoiceID",
+												"type": "String",
+												"physicalType": "String"
+											},
+											"sink": {
+												"name": "InvoiceID",
+												"type": "String",
+												"physicalType": "varchar"
+											}
+										},
+										{
+											"source": {
+												"name": "Country",
+												"type": "String"
+											},
+											"sink": {
+												"name": "Country",
+												"type": "String",
+												"physicalType": "varchar"
+											}
+										},
+										{
+											"source": {
+												"name": "Region",
+												"type": "String"
+											},
+											"sink": {
+												"name": "Region",
+												"type": "String",
+												"physicalType": "varchar"
+											}
+										},
+										{
+											"source": {
+												"name": "Sales",
+												"type": "String",
+												"physicalType": "String"
+											},
+											"sink": {
+												"name": "Sales",
+												"type": "Decimal",
+												"physicalType": "money",
+												"scale": 4,
+												"precision": 19
+											}
+										}
+									],
+									"typeConversion": true,
+									"typeConversionSettings": {
+										"allowDataTruncation": true,
+										"treatBooleanAsNumber": false
+									}
+								}
+							},
+							"inputs": [
+								{
+									"referenceName": "DS_COUNTRY_REGION",
+									"type": "DatasetReference"
+								}
+							],
+							"outputs": [
+								{
+									"referenceName": "DS_INOVICETBLE",
+									"type": "DatasetReference"
+								}
+							]
+						}
+					]
+				}
+			}
+		],
+		"parameters": {
+			"ParamCountry_Child": {
+				"type": "string"
+			}
+		},
+		"variables": {
+			"V_Region_Child": {
+				"type": "String"
+			}
+		},
+		"folder": {
+			"name": "Data Flow Pipeline"
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-12-09T10:02:07Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

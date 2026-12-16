@@ -1,0 +1,31 @@
+{
+	"name": "DS_DW_ADVENTURE_DB",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_ADV_LOCAL_DB",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"Param_SchemaName": {
+				"type": "string"
+			},
+			"Param_TableName": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": {
+				"value": "@dataset().Param_SchemaName",
+				"type": "Expression"
+			},
+			"table": {
+				"value": "@dataset().Param_TableName",
+				"type": "Expression"
+			}
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

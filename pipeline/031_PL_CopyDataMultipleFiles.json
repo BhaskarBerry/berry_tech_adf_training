@@ -1,0 +1,234 @@
+{
+	"name": "031_PL_CopyDataMultipleFiles",
+	"properties": {
+		"activities": [
+			{
+				"name": "GetCountryRegion",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderQuery": "select distinct country, Region from dbo.InvoiceData ;",
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "DS_SQLDB",
+						"type": "DatasetReference"
+					},
+					"firstRowOnly": false
+				}
+			},
+			{
+				"name": "LoopThroughCnRg",
+				"type": "ForEach",
+				"dependsOn": [
+					{
+						"activity": "GetCountryRegion",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@activity('GetCountryRegion').output.value",
+						"type": "Expression"
+					},
+					"isSequential": true,
+					"activities": [
+						{
+							"name": "Set  Country",
+							"type": "SetVariable",
+							"dependsOn": [],
+							"policy": {
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"variableName": "V_Country",
+								"value": {
+									"value": "@item().Country",
+									"type": "Expression"
+								}
+							}
+						},
+						{
+							"name": "Set Region",
+							"type": "SetVariable",
+							"dependsOn": [],
+							"policy": {
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"variableName": "V_Region",
+								"value": {
+									"value": "@item().Region",
+									"type": "Expression"
+								}
+							}
+						},
+						{
+							"name": "Copy data from Region and country",
+							"type": "Copy",
+							"dependsOn": [
+								{
+									"activity": "Set  Country",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								},
+								{
+									"activity": "Set Region",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "AzureSqlSource",
+									"sqlReaderQuery": {
+										"value": "@replace(replace('select * from InvoiceData  where country = ''COUNTRYNAME'' and Region = ''REGIONNAME''','COUNTRYNAME',variables('V_Country')), 'REGIONNAME', variables('V_Region'))",
+										"type": "Expression"
+									},
+									"queryTimeout": "02:00:00",
+									"partitionOption": "None"
+								},
+								"sink": {
+									"type": "DelimitedTextSink",
+									"storeSettings": {
+										"type": "AzureBlobFSWriteSettings"
+									},
+									"formatSettings": {
+										"type": "DelimitedTextWriteSettings",
+										"quoteAllText": true,
+										"fileExtension": ".txt"
+									}
+								},
+								"enableStaging": false,
+								"translator": {
+									"type": "TabularTranslator",
+									"mappings": [
+										{
+											"source": {
+												"name": "Year",
+												"type": "Int32",
+												"physicalType": "int"
+											},
+											"sink": {
+												"name": "Year",
+												"type": "String",
+												"physicalType": "String"
+											}
+										},
+										{
+											"source": {
+												"name": "Month",
+												"type": "Byte",
+												"physicalType": "tinyint"
+											},
+											"sink": {
+												"name": "Month",
+												"type": "String",
+												"physicalType": "String"
+											}
+										},
+										{
+											"source": {
+												"name": "InvoiceID",
+												"type": "String",
+												"physicalType": "varchar"
+											},
+											"sink": {
+												"name": "InvoiceID",
+												"type": "String",
+												"physicalType": "String"
+											}
+										},
+										{
+											"source": {
+												"name": "Sales",
+												"type": "Decimal",
+												"physicalType": "money",
+												"scale": 4,
+												"precision": 19
+											},
+											"sink": {
+												"name": "Sales",
+												"type": "String",
+												"physicalType": "String"
+											}
+										}
+									],
+									"typeConversion": true,
+									"typeConversionSettings": {
+										"allowDataTruncation": true,
+										"treatBooleanAsNumber": false
+									}
+								}
+							},
+							"inputs": [
+								{
+									"referenceName": "DS_SQLDB",
+									"type": "DatasetReference"
+								}
+							],
+							"outputs": [
+								{
+									"referenceName": "DS_OUTPUT",
+									"type": "DatasetReference",
+									"parameters": {
+										"P_Country": {
+											"value": "@variables('V_Country')",
+											"type": "Expression"
+										},
+										"P_Region": {
+											"value": "@variables('V_Region')",
+											"type": "Expression"
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			}
+		],
+		"variables": {
+			"V_Country": {
+				"type": "String"
+			},
+			"V_Region": {
+				"type": "String"
+			}
+		},
+		"folder": {
+			"name": "Data Flow Pipeline"
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-12-09T10:02:07Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

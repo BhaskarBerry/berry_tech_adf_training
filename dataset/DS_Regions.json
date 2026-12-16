@@ -1,0 +1,32 @@
+{
+	"name": "DS_Regions",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_OUTPUT",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"ParamCountryChild": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"folderPath": {
+					"value": "@concat('Output/',dataset().ParamCountryChild)",
+					"type": "Expression"
+				},
+				"fileSystem": "devcontainer"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": []
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

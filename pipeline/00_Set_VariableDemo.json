@@ -1,0 +1,67 @@
+{
+	"name": "00_Set_VariableDemo",
+	"properties": {
+		"activities": [
+			{
+				"name": "Set Numbers",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "V_Number",
+					"value": [
+						0,
+						1,
+						2,
+						3,
+						4
+					]
+				}
+			},
+			{
+				"name": "Set Name",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "Set Numbers",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "V_Name",
+					"value": "Berry"
+				}
+			}
+		],
+		"variables": {
+			"V_Number": {
+				"type": "Array",
+				"defaultValue": [
+					0,
+					1,
+					2,
+					3,
+					4
+				]
+			},
+			"V_Name": {
+				"type": "String",
+				"defaultValue": "Berry"
+			}
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-12-09T07:45:26Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

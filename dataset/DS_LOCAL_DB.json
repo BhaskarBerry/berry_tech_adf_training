@@ -1,0 +1,58 @@
+{
+	"name": "DS_LOCAL_DB",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_LOCALDB",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "UserID",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Username",
+				"type": "varchar"
+			},
+			{
+				"name": "FirstName",
+				"type": "varchar"
+			},
+			{
+				"name": "LastName",
+				"type": "varchar"
+			},
+			{
+				"name": "IsActive",
+				"type": "bit"
+			},
+			{
+				"name": "IsLocked",
+				"type": "bit"
+			},
+			{
+				"name": "FailedLoginAttempts",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "LastLoginAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "LanguageID",
+				"type": "int",
+				"precision": 10
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "Users"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}
